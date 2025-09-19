@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cutie Allie</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Hello, Allie!</h1>
+    <p class="subtitle">Your little daily space</p>
+  </header>
+
+  <main>
+    <!-- To-Do List -->
+    <section class="card">
+      <h2>✅ To-Do List</h2>
+      <div class="todo-input">
+        <input type="text" id="todoInput" placeholder="Add a new task...">
+        <button onclick="addTask()">Add</button>
+      </div>
+      <ul id="todoList"></ul>
+      <p id="congratsMessage" class="hidden">🎉 All done! Nice one Allie</p>
+    </section>
+
+    <!-- Daily Quote -->
+    <section class="card">
+      <h2>💡 Daily Quote</h2>
+      <p id="quoteText">Loading today’s quote...</p>
+      <button onclick="newQuote()">Get Another Quote</button>
+    </section>
+
+    <!-- Sticky Notes -->
+    <section class="card">
+      <h2>📝 Sticky Notes</h2>
+      <div class="note-input">
+        <textarea id="noteInput" placeholder="Write a note..."></textarea>
+        <button onclick="addNote()">Add Note</button>
+      </div>
+      <div id="notesBoard" class="notes-board"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Copyright @ 2025 Seph Guirren. All Right Reserved.</p>
+  </footer>
+
+  <!-- Note Popup -->
+  <div id="notePopup" class="hidden" style="
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 1000;
+    max-width: 300px;
+    text-align: center;
+  ">
+    <p id="popupText"></p>
+    <p id="popupDate" style="font-size: 0.85rem; color: gray;"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
